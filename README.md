@@ -1,8 +1,8 @@
-# 八个可复现的回归案例
+# 九个可复现的回归案例
 
 Reproducible regressions in statistics, data processing, plotting and configuration lookup.
 
-每个值都加 100 万，三阶统计量怎么从 37.5 变成了负数？同一组数据调两次阈值，分数为什么没有变？只修改工作区里的一个变量，图例为什么会换位？八个实验都列出了输入、版本、对照实现和逐项结果，可以单独复跑。
+最后三项都是 `[0, 0, 1]`，为什么窗口外多一个零，加权标准差就变了？每个值都加 100 万，三阶统计量怎么从 37.5 变成了负数？同一组数据调两次阈值，分数为什么没有变？只修改工作区里的一个变量，图例为什么会换位？九个实验都列出了输入、版本、对照实现和逐项结果，可以单独复跑。
 
 ![同一组数据在不同 title 变量下的图例顺序，原版与修正后各两张图](legend-order/comparison.png)
 
@@ -10,6 +10,7 @@ Reproducible regressions in statistics, data processing, plotting and configurat
 
 | 案例 | 固定输入的观察 | 代码与证据 |
 | --- | --- | --- |
+| 加权滚动方差 | 固定最后三项和权重，原读数每三步重复一次。按窗口位置重算，标准差始终为 0.349927。 | [反例与图表](weighted-window/README.md) · [流式算法](weighted-window/rolling.py) · [精确复核](weighted-window/verify.py) |
 | 高阶统计量 | 原样本平移 100 万后，120 种排列的三阶统计量都从 37.5 变成了约 −273.07。整数幂和与独立分数计算逐项相符。 | [实验与结果](exact-kstats/README.md) · [精确计算](exact-kstats/exact_kstats.py) · [独立复核](exact-kstats/verify.py) |
 | 分组置换 | 启用元数据路由后，39 次置换与跨组随机打乱逐项相同。修正后，直接传参、路由和别名均复现组内置换。 | [实验](grouped-permutation/grouped.py) · [内存修正](grouped-permutation/grouped_fix.py) · [原结果](grouped-permutation/before-1.10.0.txt) · [修正后](grouped-permutation/after-1.10.0.txt) |
 | 稀疏预测 | 复用分数时，第二个阈值的 F1 从误算的 0.50 变为 1.00。复制后还需合并同一坐标的值。每个版本另做 2,304 次稠密参照。 | [补丁](sparse-labels/sparse-threshold.patch) · [逐项对照](sparse-labels/results.txt) · [已有测试](sparse-labels/suite.txt) |
@@ -21,9 +22,10 @@ Reproducible regressions in statistics, data processing, plotting and configurat
 
 ## 快速复跑
 
-下面的命令从仓库根目录运行。高阶统计量的精确计算可直接使用 Python 标准库。
+下面的命令从仓库根目录运行。加权窗口与高阶统计量的独立复算都可直接使用 Python 标准库。
 
 ```sh
+python3 -IB weighted-window/verify.py
 echo '[0,1,2,4,8]' | python3 -IB exact-kstats/exact_kstats.py
 python3 -IB exact-kstats/verify.py
 ```
@@ -34,7 +36,7 @@ python3 -IB exact-kstats/verify.py
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -I -B run.py exact-kstats grouped-permutation sparse-labels negative-binomial integer-median list-sum
+python -I -B run.py weighted-window exact-kstats grouped-permutation sparse-labels negative-binomial integer-median list-sum
 ```
 
 其余两例分别依赖 Node.js 24 和带有 ggplot2、rlang 的 R。轻量图例复测使用 R 4.5.1、ggplot2 4.0.0 和 rlang 1.3.0。R 脚本从基础库目录加载依赖。Node.js 直接读取 TypeScript 节选，运行时可能提示该功能处于实验阶段。
@@ -45,7 +47,7 @@ python3 -I -B run.py legend-order
 python3 -I -B run.py
 ```
 
-不带参数时按顺序运行八例。检查由本地进程执行，不会安装软件。依赖版本不同可能改变基线。稀疏预测脚本还核对模块与测试文件的摘要，遇到未核对的源码版本会停止。
+不带参数时按顺序运行九例。检查由本地进程执行，不会安装软件。依赖版本不同可能改变基线。稀疏预测脚本还核对模块与测试文件的摘要，遇到未核对的源码版本会停止。
 
 ## 怎样解释这些结果
 

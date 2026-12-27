@@ -1,0 +1,19 @@
+PASS 120285 windows per algorithm vs exact integer pairwise oracle, widths 1..5, 5 ratios
+PASS 372 fixed suffix comparisons, 31 offsets and 4 translations
+PASS arbitrary weights, missing spans of 1500, empty stream and 9 invalid inputs
+pandas 2.3.3 numpy 2.3.5 scipy 1.16.3
+ratio 2.0 prefix lengths 0..6, std: 0.34992711 0.49487166 0.45175395 0.34992711 0.49487166 0.45175395 0.34992711
+Fixed tail / direct / two stacks: 0.34992711 different outputs: 4 / 7
+ratio 0.5 prefix lengths 0..6, std: 0.49487166 0.34992711 0.45175395 0.49487166 0.34992711 0.45175395 0.49487166
+Fixed tail / direct / two stacks: 0.49487166 different outputs: 4 / 7
+220 points, 25-point half-life, 981 complete windows
+Absolute error > 1e-10: 976 max: 0.31958526
+Max absolute error, stream: 8.88e-16 direct: 4.44e-16
+pandas 3.1.2 numpy 2.3.5 scipy 1.16.3
+ratio 2.0 prefix lengths 0..6, std: 0.34992711 0.49487166 0.45175395 0.34992711 0.49487166 0.45175395 0.34992711
+Fixed tail / direct / two stacks: 0.34992711 different outputs: 4 / 7
+ratio 0.5 prefix lengths 0..6, std: 0.49487166 0.34992711 0.45175395 0.49487166 0.34992711 0.45175395 0.49487166
+Fixed tail / direct / two stacks: 0.49487166 different outputs: 4 / 7
+220 points, 25-point half-life, 981 complete windows
+Absolute error > 1e-10: 976 max: 0.31958526
+Max absolute error, stream: 8.88e-16 direct: 4.44e-16

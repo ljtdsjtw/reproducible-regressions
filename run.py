@@ -9,6 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PY = [sys.executable, "-I", "-B"]
 CASES = {
+    "weighted-window": [PY+["verify.py"], PY+["compare.py"]],
     "exact-kstats": [PY+["verify.py"], PY+["compare.py"]],
     "grouped-permutation": [PY+["grouped.py"], PY+["grouped_fix.py"]],
     "sparse-labels": [PY+["verify.py"]],
