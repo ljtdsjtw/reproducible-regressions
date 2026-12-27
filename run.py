@@ -1,4 +1,4 @@
-"""Run the seven local regression cases, or a named subset. Never installs dependencies."""
+"""Run all local regression cases, or a named subset. Never installs dependencies."""
 import argparse
 import os
 from pathlib import Path
@@ -9,6 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PY = [sys.executable, "-I", "-B"]
 CASES = {
+    "exact-kstats": [PY+["verify.py"], PY+["compare.py"]],
     "grouped-permutation": [PY+["grouped.py"], PY+["grouped_fix.py"]],
     "sparse-labels": [PY+["verify.py"]],
     "negative-binomial": [PY+["verify.py"]],

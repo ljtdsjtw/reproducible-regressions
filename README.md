@@ -1,8 +1,8 @@
-# 七个可复现的回归案例
+# 八个可复现的回归案例
 
 Reproducible regressions in statistics, data processing, plotting and configuration lookup.
 
-同一组数据调两次阈值，分数为什么没有变？只修改工作区里的一个变量，图例为什么会换位？这里保留了七个小实验的输入、对照实现、修正方案和逐项结果。每项都可以单独复跑。项目中的补丁只在指定版本和样本上验证过，合并及发布情况以对应上游为准。
+每个值都加 100 万，三阶统计量怎么从 37.5 变成了负数？同一组数据调两次阈值，分数为什么没有变？只修改工作区里的一个变量，图例为什么会换位？八个实验都列出了输入、版本、对照实现和逐项结果，可以单独复跑。
 
 ![同一组数据在不同 title 变量下的图例顺序，原版与修正后各两张图](legend-order/comparison.png)
 
@@ -10,6 +10,7 @@ Reproducible regressions in statistics, data processing, plotting and configurat
 
 | 案例 | 固定输入的观察 | 代码与证据 |
 | --- | --- | --- |
+| 高阶统计量 | 原样本平移 100 万后，120 种排列的三阶统计量都从 37.5 变成了约 −273.07。整数幂和与独立分数计算逐项相符。 | [实验与结果](exact-kstats/README.md) · [精确计算](exact-kstats/exact_kstats.py) · [独立复核](exact-kstats/verify.py) |
 | 分组置换 | 启用元数据路由后，39 次置换与跨组随机打乱逐项相同。修正后，直接传参、路由和别名均复现组内置换。 | [实验](grouped-permutation/grouped.py) · [内存修正](grouped-permutation/grouped_fix.py) · [原结果](grouped-permutation/before-1.10.0.txt) · [修正后](grouped-permutation/after-1.10.0.txt) |
 | 稀疏预测 | 复用分数时，第二个阈值的 F1 从误算的 0.50 变为 1.00。复制后还需合并同一坐标的值。每个版本另做 2,304 次稠密参照。 | [补丁](sparse-labels/sparse-threshold.patch) · [逐项对照](sparse-labels/results.txt) · [已有测试](sparse-labels/suite.txt) |
 | 负二项分布 | 均值为 0.61、离散参数极小且为正时，零次事件的预测概率由 1 恢复到约 0.543351。 | [补丁](negative-binomial/12531.patch) · [高精度对照](negative-binomial/verify.py) · [集成结果](negative-binomial/integration.txt) |
@@ -20,13 +21,20 @@ Reproducible regressions in statistics, data processing, plotting and configurat
 
 ## 快速复跑
 
-下面的 Python 命令从仓库根目录运行。推荐使用独立的 CPython 3.13 环境。依赖清单记录了本次轻量复测使用的主要版本。
+下面的命令从仓库根目录运行。高阶统计量的精确计算可直接使用 Python 标准库。
+
+```sh
+echo '[0,1,2,4,8]' | python3 -IB exact-kstats/exact_kstats.py
+python3 -IB exact-kstats/verify.py
+```
+
+推荐使用独立的 CPython 3.13 环境。依赖清单记录了本次轻量复测使用的主要版本。
 
 ```sh
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -I -B run.py grouped-permutation sparse-labels negative-binomial integer-median list-sum
+python -I -B run.py exact-kstats grouped-permutation sparse-labels negative-binomial integer-median list-sum
 ```
 
 其余两例分别依赖 Node.js 24 和带有 ggplot2、rlang 的 R。轻量图例复测使用 R 4.5.1、ggplot2 4.0.0 和 rlang 1.3.0。R 脚本从基础库目录加载依赖。Node.js 直接读取 TypeScript 节选，运行时可能提示该功能处于实验阶段。
@@ -37,7 +45,7 @@ python3 -I -B run.py legend-order
 python3 -I -B run.py
 ```
 
-不带参数时按顺序运行七例。检查由本地进程执行，不会安装软件。依赖版本不同可能改变基线。稀疏预测脚本还核对模块与测试文件的摘要，遇到未核对的源码版本会停止。
+不带参数时按顺序运行八例。检查由本地进程执行，不会安装软件。依赖版本不同可能改变基线。稀疏预测脚本还核对模块与测试文件的摘要，遇到未核对的源码版本会停止。
 
 ## 怎样解释这些结果
 
@@ -52,6 +60,7 @@ python3 -I -B run.py
 
 | 上游线索 | 对应版本 |
 | --- | --- |
+| [平移与高阶统计量 #27022](https://github.com/scipy/scipy/issues/27022) | [1.16.3](exact-kstats/scipy-1.16.3.csv) 和 [1.18.1](exact-kstats/scipy-1.18.1.csv) |
 | [分组参数 #35854](https://github.com/scikit-learn/scikit-learn/issues/35854) · [稀疏输入 #35849](https://github.com/scikit-learn/scikit-learn/issues/35849) | 1.7.2 和 1.10.0 |
 | [分布计算 #12531](https://github.com/statsmodels/statsmodels/issues/12531) | [f5527fb](https://github.com/statsmodels/statsmodels/commit/f5527fbb622deb503a7a790a2177ce250622f8a2) |
 | [中位数 #4378](https://github.com/narwhals-dev/narwhals/issues/4378) · [求和 #4379](https://github.com/narwhals-dev/narwhals/issues/4379) | [fdde316](https://github.com/narwhals-dev/narwhals/commit/fdde316c6cf61c30b4d6bdb69ef089f157e531c9) · [中位数发布版环境](integer-median/macos-arm64-py314.txt) |
