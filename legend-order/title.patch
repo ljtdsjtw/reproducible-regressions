@@ -1,0 +1,67 @@
+--- a/R/guide-legend.R
++++ b/R/guide-legend.R
+@@ -190,7 +190,7 @@
+   ),
+ 
+   extract_params = function(scale, params, title = waiver(), ...) {
+-    params$title <- scale$make_title(params$title, scale$name, title)
++    params["title"] <- list(scale$make_title(params$title, scale$name, title))
+     if (isTRUE(params$reverse %||% FALSE)) {
+       params$key <- params$key[nrow(params$key):1, , drop = FALSE]
+     }
+--- a/R/guide-bins.R
++++ b/R/guide-bins.R
+@@ -240,7 +240,7 @@
+       key$.value <- 1 - key$.value
+     }
+ 
+-    params$title <- scale$make_title(params$title, scale$name, title)
++    params["title"] <- list(scale$make_title(params$title, scale$name, title))
+     params$key <- key
+     params
+   },
+--- a/R/guide-colorbar.R
++++ b/R/guide-colorbar.R
+@@ -267,7 +267,7 @@
+   },
+ 
+   extract_params = function(scale, params, title = waiver(), ...) {
+-    params$title <- scale$make_title(params$title, scale$name, title)
++    params["title"] <- list(scale$make_title(params$title, scale$name, title))
+     limits <- params$decor$value[c(1L, nrow(params$decor))]
+     to <- switch(
+       params$display,
+--- a/R/guide-colorsteps.R
++++ b/R/guide-colorsteps.R
+@@ -206,7 +206,7 @@
+       params$key <- key
+     }
+ 
+-    params$title <- scale$make_title(params$title, scale$name, title)
++    params["title"] <- list(scale$make_title(params$title, scale$name, title))
+ 
+     limits <- c(params$decor$min[1], params$decor$max[nrow(params$decor)])
+     if (isTRUE(params$reverse)) {
+--- a/tests/testthat/test-guide-legend.R
++++ b/tests/testthat/test-guide-legend.R
+@@ -1,4 +1,20 @@
+ skip_on_cran()
++
++test_that("untitled guides keep title in the data mask (#6954)", {
++  p <- ggplot(data.frame(x = 1:4), aes(x, x, colour = x)) + geom_point()
++  scales <- list(
++    scale_colour_continuous(name = NULL, guide = "legend"),
++    scale_colour_binned(name = NULL, guide = "bins"),
++    scale_colour_continuous(name = NULL, guide = "colourbar"),
++    scale_colour_binned(name = NULL, guide = "coloursteps")
++  )
++
++  for (scale in scales) {
++    params <- ggplot_build(p + scale)@plot@guides$params[[1]]
++    expect_true("title" %in% names(params))
++    expect_null(params[["title"]])
++  }
++})
+ 
+ test_that("show.legend handles named vectors", {
+   n_legends <- function(p) {

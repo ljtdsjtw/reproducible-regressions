@@ -1,0 +1,47 @@
+Node.js 18
+Before
+  ● config loader › findProjectRoot › finds .dev-env.yml at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+  ● config loader › findProjectRoot › finds package.json at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+Tests:       2 failed, 29 skipped, 31 total
+After
+All files              |    94.2 |    83.58 |   96.23 |   94.42 |
+Test Suites: 44 passed, 44 total
+Tests:       465 passed, 465 total
+Snapshots:   0 total
+✖ 29 problems (0 errors, 29 warnings)
+
+Node.js 20
+Before
+  ● config loader › findProjectRoot › finds .dev-env.yml at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+  ● config loader › findProjectRoot › finds package.json at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+Tests:       2 failed, 29 skipped, 31 total
+After
+All files              |    94.2 |    83.58 |   96.23 |   94.42 |
+Test Suites: 44 passed, 44 total
+Tests:       465 passed, 465 total
+Snapshots:   0 total
+✖ 29 problems (0 errors, 29 warnings)
+
+Node.js 24
+Before
+  ● config loader › findProjectRoot › finds .dev-env.yml at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+  ● config loader › findProjectRoot › finds package.json at the filesystem root
+    Expected: "/"
+    Received: "<temp>/project"
+Tests:       2 failed, 29 skipped, 31 total
+After
+All files              |    94.2 |    83.58 |   96.23 |   94.42 |
+Test Suites: 44 passed, 44 total
+Tests:       465 passed, 465 total
+Snapshots:   0 total
+✖ 29 problems (0 errors, 29 warnings)

@@ -1,0 +1,7 @@
+1.10.0
+constant direct score=1.000000 p=1.0000 blocked=39/39 warnings=1
+constant groups score=1.000000 p=1.0000 blocked=39/39 warnings=1
+constant cluster score=1.000000 p=1.0000 blocked=39/39 warnings=1
+mixed direct score=0.833333 p=0.5750 blocked=39/39 warnings=0
+mixed groups score=0.833333 p=0.5750 blocked=39/39 warnings=0
+mixed cluster score=0.833333 p=0.5750 blocked=39/39 warnings=0

@@ -1,0 +1,13 @@
+--- a/src/narwhals/expr.py
++++ b/src/narwhals/expr.py
+@@ -451,7 +451,9 @@
+         Null values are ignored. If there are no non-null elements, the result is null.
+ 
+         Notes:
+-            Results might slightly differ across backends due to differences in the underlying algorithms used to compute the median.
++            Results can differ across backends. For ungrouped expressions, the
++            `dask.dataframe` backend uses `Series.median_approximate`. Changing
++            the number of partitions can change the result for the same values.
+ 
+         Examples:
+             >>> import pandas as pd

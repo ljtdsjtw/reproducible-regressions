@@ -1,0 +1,5 @@
+sklearn 1.10.0 seed 421 n 39
+constant routing=False observed=1.000000 null_mean=1.000000 p=1.0000 blocked=True pooled=False warnings=1
+constant routing=True observed=1.000000 null_mean=0.479345 p=0.0250 blocked=False pooled=True warnings=0
+mixed routing=False observed=0.833333 null_mean=0.816239 p=0.5750 blocked=True pooled=False warnings=0
+mixed routing=True observed=0.833333 null_mean=0.465812 p=0.0250 blocked=False pooled=True warnings=0

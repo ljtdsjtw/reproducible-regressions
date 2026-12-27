@@ -1,0 +1,38 @@
+diff --git a/src/narwhals/_arrow/utils.py b/src/narwhals/_arrow/utils.py
+--- a/src/narwhals/_arrow/utils.py
++++ b/src/narwhals/_arrow/utils.py
+@@ -579,7 +579,7 @@
+     non_empty_mask = pc.not_equal(pc.list_value_length(array.combine_chunks()), lit(0))
+     if func == "sum":
+         # Make sure sum of empty list is 0.
+-        base_array = pc.if_else(non_empty_mask.is_null(), None, 0)
++        base_array = pc.if_else(non_empty_mask.is_null(), None, lit_(0, type=agg.type))
+     else:
+         base_array = pa.repeat(lit_(None, type=agg.type), len(array))
+     return pa.chunked_array(
+diff --git a/tests/expr_and_series/list/sum_test.py b/tests/expr_and_series/list/sum_test.py
+--- a/tests/expr_and_series/list/sum_test.py
++++ b/tests/expr_and_series/list/sum_test.py
+@@ -43,3 +43,22 @@
+     df = nw.from_native(constructor_eager(data), eager_only=True)
+     result = df["a"].cast(nw.List(nw.Int32())).list.sum()
+     assert_equal_data({"a": result}, {"a": expected})
++
++
++def test_sum_pyarrow_float() -> None:
++    pa = pytest.importorskip("pyarrow")
++    source = pa.chunked_array(
++        [[[1.5, 2.5], [3.0], []], [None, [None], [0.25, None]]],
++        type=pa.list_(pa.float32()),
++    )
++    result = nw.from_native(source, series_only=True).list.sum().to_native()
++    assert result.to_pylist() == [4.0, 3.0, 0.0, None, 0.0, 0.25]
++    assert result.type == pa.float64()
++
++
++def test_sum_pyarrow_uint64() -> None:
++    pa = pytest.importorskip("pyarrow")
++    source = pa.chunked_array([[[2**63, 1], [], None]], type=pa.list_(pa.uint64()))
++    result = nw.from_native(source, series_only=True).list.sum().to_native()
++    assert result.to_pylist() == [2**63 + 1, 0, None]
++    assert result.type == pa.uint64()

@@ -1,0 +1,72 @@
+class NegativeBinomial(Host):
+    def predict(
+        self,
+        params,
+        exog=None,
+        exposure=None,
+        offset=None,
+        which="mean",
+        y_values=None,
+    ):
+        # avoid duplicate computation for get-distribution
+        if which == "prob":
+            distr = self.get_distribution(
+                params, exog=exog, exposure=exposure, offset=offset
+            )
+            if y_values is None:
+                y_values = np.arange(0, np.max(self.endog) + 1)
+            else:
+                y_values = np.asarray(y_values)
+
+            assert y_values.ndim == 1
+            y_values = y_values[..., None]
+            return distr.pmf(y_values).T
+
+        exog, offset, exposure = self._get_predict_arrays(
+            exog=exog, offset=offset, exposure=exposure
+        )
+
+        fitted = np.dot(exog, params[: exog.shape[1]])
+        linpred = fitted + exposure + offset
+        if which == "mean":
+            return np.exp(linpred)
+        elif which.startswith("lin"):
+            return linpred
+        elif which == "var":
+            mu = np.exp(linpred)
+            if self.loglike_method == "geometric":
+                var_ = mu * (1 + mu)
+            else:
+                if self.loglike_method == "nb2":
+                    p = 2
+                else:  # nb1
+                    p = 1
+                alpha = params[-1]
+                var_ = mu * (1 + alpha * mu ** (p - 1))
+            return var_
+        else:
+            raise ValueError('keyword which has to be "mean" and "linear"')
+
+    def get_distribution(self, params, exog=None, exposure=None, offset=None):
+        """Get a frozen instance of distribution"""
+        mu = self.predict(params, exog=exog, exposure=exposure, offset=offset)
+        if self.loglike_method == "geometric":
+            # distr = stats.geom(1 / (1 + mu[:, None]), loc=-1)
+            distr = stats.geom(1 / (1 + mu), loc=-1)
+        else:
+            if self.loglike_method == "nb2":
+                p = 2
+            else:  # nb1
+                p = 1
+
+            if params[-1] == 0:
+                # the Poisson limit
+                return stats.poisson(mu)
+            alpha = params[-1]
+            q = 2 - p
+            size = 1.0 / alpha * mu**q
+            prob = size / (size + mu)
+            # distr = nbinom(size[:, None], prob[:, None])
+            distr = nbinom(size, prob)
+
+        return distr

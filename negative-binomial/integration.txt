@@ -1,0 +1,63 @@
+upstream.tgz sha256 fc15497c235908bc772c0a11df6fb79be9ad3b6d17b50de4ac180ef29893747a
+candidate.patch sha256 babb1aa0bd56ef795e946e9cfcb706d180f650f5d5d6ef1cebc456614cb91530
+reproduce.py sha256 71e215745fc3e91699cacd135cef1eb42c348ce0d6dd8b33cad1e749c712aaa3
+
+== before.log ==
+python 3.14.1 numpy 2.3.5 scipy 1.16.3 build 0.16.0.dev0+gf5527fb
+nonzero 91 of 200 mean 0.61
+powell fit [-4.94296297911e-001  1.98631398880e-105] P(0..4) [1. 0. 0. 0. 0.]
+bfgs fit [-0.49429632181  0.           ] P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+100-digit decimal P(zero) for nb2 rounded to 16 places: 0.5433508690744998
+nb1 0.0 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb1 5.2326454e-45 mean 0.0 var 0.0 P(0..4) [1. 0. 0. 0. 0.]
+nb1 0.25 mean 0.6099999999999998 var 0.7624999999999996 P(0..4) [0.58014902708 0.28311272521 0.09739077747 0.02882767013 0.00784112628]
+nb2 0.0 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb2 5.2326454e-45 mean 0.0 var 0.0 P(0..4) [1. 0. 0. 0. 0.]
+nb2 0.25 mean 0.6100000000000005 var 0.7030250000000007 P(0..4) [0.56680838168 0.30000270093 0.09924167439 0.02626352337 0.00608162933]
+
+== after.log ==
+python 3.14.1 numpy 2.3.5 scipy 1.16.3 build 0.16.0.dev0+gf5527fb
+nonzero 91 of 200 mean 0.61
+powell fit [-4.94296297911e-001  1.98631398880e-105] P(0..4) [0.54335086115 0.33144403323 0.10109043255 0.02055505511 0.00313464598]
+bfgs fit [-0.49429632181  0.           ] P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+100-digit decimal P(zero) for nb2 rounded to 16 places: 0.5433508690744998
+nb1 0.0 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb1 5.2326454e-45 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb1 0.25 mean 0.6099999999999998 var 0.7624999999999996 P(0..4) [0.58014902708 0.28311272521 0.09739077747 0.02882767013 0.00784112628]
+nb2 0.0 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb2 5.2326454e-45 mean 0.61 var 0.61 P(0..4) [0.54335086907 0.33144403014 0.10109042919 0.02055505394 0.00313464573]
+nb2 0.25 mean 0.6100000000000005 var 0.7030250000000007 P(0..4) [0.56680838168 0.30000270093 0.09924167439 0.02626352337 0.00608162933]
+
+== red.log ==
+FAILED statsmodels/discrete/tests/test_discrete.py::test_negative_binomial_prob_tiny_dispersion[nb1]
+FAILED statsmodels/discrete/tests/test_discrete.py::test_negative_binomial_prob_tiny_dispersion[nb2]
+2 failed, 1293 deselected, 5 warnings in 0.94s
+
+== green.log ==
+2 passed, 1293 deselected, 3 warnings in 0.86s
+
+== baseline-all.log ==
+SKIPPED [10] statsmodels/discrete/tests/test_sandwich_cov.py:661: OLS does not have get_margeff
+3067 passed, 10 skipped, 4 warnings in 48.95s
+
+== final-all.log ==
+SKIPPED [10] statsmodels/discrete/tests/test_sandwich_cov.py:661: OLS does not have get_margeff
+3069 passed, 10 skipped, 4 warnings in 41.80s
+
+== final-lint.log ==
+All checks passed!
+
+== Identical warnings in both strict runs ==
+===============================
+discrete/tests/test_count_model.py::TestZeroInflatedModel_probit::test_fit_regularized
+discrete/tests/test_count_model.py::TestZeroInflatedModel_probit::test_fit_regularized
+  statsmodels/discrete/discrete_model.py:1796: RuntimeWarning: overflow encountered in exp
+    return -np.exp(XB) + endog * XB - gammaln(endog + 1)
+
+discrete/tests/test_truncated_model.py::TestHurdleL1::test_conf_int
+  statsmodels/discrete/tests/test_truncated_model.py:1655: ConvergenceWarning: Could not trim params automatically because the trimmed params are not a minimum. Try increasing solver accuracy or using other start_params. Trimming using trim_mode == 'size' will still work.
+    ).fit_regularized(method="l1", alpha=1)
+
+discrete/tests/test_discrete.py::TestL1AlphaZeroLogit::test_tests
+  statsmodels/discrete/tests/test_discrete.py:1098: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+    cls.res2 = Logit(data.endog, data.exog).fit(disp=0, tol=1e-15)

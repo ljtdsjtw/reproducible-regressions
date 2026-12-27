@@ -1,0 +1,31 @@
+{
+  "main": {
+    "commit": "514024a87c5a7d42c5f87a3d532b17a883f1cfe1",
+    "blobs": {
+      "src/core/config/loader.ts": "e0c17a7c3df704e60284e1779551428dab79f549",
+      "tests/core/config/loader.test.ts": "4f0769f6f0733ce7c2d5b4641bb4a276d1d4b856",
+      "src/utils/platform.ts": "85a289867626c8b5003e8d518c1ae085d6add5ee",
+      "src/utils/file-ops.ts": "fe34bb1ae385029c320c4cc53fd02cb51aa9d861",
+      "src/types/config.ts": "ccc52aeb401390b9ff69bcd66a5fcc302f20a1b9",
+      "src/core/config/validator.ts": "81e969bba2ed74abad1b3dd01379a8d35fd36fe5",
+      "src/core/config/defaults.ts": "fa5c1771580529a66c33163c0e7c89eed26721f8",
+      "src/core/docker/compose-generator.ts": "376f5fbe196a39bc8baeab94ae9bc795becdcd37",
+      "src/commands/setup.ts": "f164cac7ccd134d68013effb0c98f74c9d168ed0",
+      ".github/workflows/ci.yml": "228af6b2cff37e25de261232f7bc505bc16d28ae",
+      "tsconfig.json": "163be07d8f3b7db77992daa017ea63c2b351e4ec",
+      "LICENSE": "bef71b55799ba5f3f15d74e8a215ae91a05bf61c",
+      "jest.config.js": "573402157fe3b20b612a40c9ad56aed7f262dac4",
+      "package.json": "8daaaed9331ecf7d3321a23f8aa46a4d44483bbf",
+      "README.md": "ab53a66fe3ce09b6ccc195320fabc8a43d0ec4bd"
+    }
+  },
+  "v1.3.0": {
+    "commit": "65593e94589a99f0b3ab70f1e186de46cff83cfc",
+    "blobs": {
+      "src/core/config/loader.ts": "35874ecbffa011dfd3886a884844e14a9ca1911a",
+      "src/core/config/validator.ts": "d0dff338cb92e503e2593467d8d15c014ba6653f",
+      "src/types/config.ts": "f6df6060646937d713e011faac107218cd43243f",
+      "package.json": "f37d968f292b7ee8e725de202fc38c3913d3cf18"
+    }
+  }
+}

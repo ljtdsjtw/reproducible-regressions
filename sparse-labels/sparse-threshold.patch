@@ -1,0 +1,11 @@
+--- a/sklearn/preprocessing/_label.py
++++ b/sklearn/preprocessing/_label.py
+@@ -766,6 +766,6 @@
+     if sp.issparse(y):
+         if threshold > 0:
+-            if y.format not in ("csr", "csc"):
+-                y = y.tocsr()
++            y = y.tocsr(copy=True)
++            y.sum_duplicates()
+             y.data = np.array(y.data > threshold, dtype=int)
+             y.eliminate_zeros()

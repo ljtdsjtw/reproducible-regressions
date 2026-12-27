@@ -1,0 +1,51 @@
+--- a/src/core/config/loader.ts
++++ b/src/core/config/loader.ts
+@@ -255,13 +255,14 @@
+ 
+ const PROJECT_MARKERS = ['package.json', 'requirements.txt', 'Cargo.toml', 'go.mod'];
+ 
+-/** Directories from `start` up to (excluding) the filesystem root. */
++/** Directories from `start` up to and including the filesystem root. */
+ function* ancestors(start: string): Generator<string> {
+   let currentPath = resolvePath(start);
+-  const root = path.parse(currentPath).root;
+-  while (currentPath !== root) {
++  for (;;) {
+     yield currentPath;
+-    currentPath = path.dirname(currentPath);
++    const parent = path.dirname(currentPath);
++    if (parent === currentPath) return;
++    currentPath = parent;
+   }
+ }
+ 
+--- a/tests/core/config/loader.test.ts
++++ b/tests/core/config/loader.test.ts
+@@ -3,6 +3,7 @@
+ import prompts from 'prompts';
+ import { runInit } from '../../../src/commands/init';
+ import { loadConfig, loadConfigOrPromptInit, loadEnvFile, resolveEnvVars, findProjectRoot } from '../../../src/core/config/loader';
++import * as fileOps from '../../../src/utils/file-ops';
+ import { logger } from '../../../src/utils/logger';
+ 
+ jest.mock('prompts', () => jest.fn());
+@@ -223,6 +224,19 @@
+   });
+ 
+   describe('findProjectRoot', () => {
++    it.each(['.dev-env.yml', 'package.json'])('finds %s at the filesystem root', async (name) => {
++      const root = path.parse(tempDir).root;
++      const target = path.join(root, name);
++      const exists = jest.spyOn(fileOps, 'fileExists').mockImplementation(async file => file === target);
++
++      try {
++        expect(await findProjectRoot(path.join(root, 'sub', 'nested'))).toBe(root);
++        expect(exists).toHaveBeenCalledWith(target);
++      } finally {
++        exists.mockRestore();
++      }
++    });
++
+     it('returns directory containing .dev-env.yml', async () => {
+       const subDir = path.join(tempDir, 'a', 'b', 'c');
+       await fs.ensureDir(subDir);

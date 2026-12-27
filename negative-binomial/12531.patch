@@ -1,0 +1,55 @@
+diff --git a/statsmodels/discrete/discrete_model.py b/statsmodels/discrete/discrete_model.py
+--- a/statsmodels/discrete/discrete_model.py
++++ b/statsmodels/discrete/discrete_model.py
+@@ -5058,7 +5058,12 @@
+ 
+     @Appender(Poisson.get_distribution.__doc__)
+     def get_distribution(self, params, exog=None, exposure=None, offset=None):
+-        """Get a frozen instance of distribution"""
++        """
++        .. versionchanged:: 0.16.0
++
++           Return the Poisson limit also when the variance-to-mean ratio
++           rounds to one for every observation at positive dispersion.
++        """
+         mu = self.predict(params, exog=exog, exposure=exposure, offset=offset)
+         if self.loglike_method == "geometric":
+             # distr = stats.geom(1 / (1 + mu[:, None]), loc=-1)
+@@ -5069,10 +5074,11 @@
+             else:  # nb1
+                 p = 1
+ 
+-            if params[-1] == 0:
+-                # the Poisson limit
++            alpha = params[-1]
++            # At the Poisson limit, size / (size + mu) rounds to one
++            # and nbinom would put all probability on zero.
++            if alpha == 0 or (alpha > 0 and np.all(1 + alpha * mu ** (p - 1) == 1)):
+                 return stats.poisson(mu)
+-            alpha = params[-1]
+             q = 2 - p
+             size = 1.0 / alpha * mu**q
+             prob = size / (size + mu)
+diff --git a/statsmodels/discrete/tests/test_discrete.py b/statsmodels/discrete/tests/test_discrete.py
+--- a/statsmodels/discrete/tests/test_discrete.py
++++ b/statsmodels/discrete/tests/test_discrete.py
+@@ -3843,5 +3843,19 @@
+         mod.predict(params, which="prob")
+ 
+ 
++@pytest.mark.parametrize("method", ["nb1", "nb2"])
++def test_negative_binomial_prob_tiny_dispersion(method):
++    # gh-12531: a Powell fit can return a positive dispersion near zero.
++    endog = np.arange(5)
++    model = NegativeBinomial(endog, np.ones((5, 1)), loglike_method=method)
++    params = np.array([np.log(0.61), 5.23264540e-45])
++    exposure = np.arange(1.0, 6.0)
++    mu = 0.61 * exposure
++    prob = model.predict(params, which="prob", exposure=exposure)
++    expected = stats.poisson.pmf(endog, mu[:, None])
++    assert_allclose(prob, expected, rtol=1e-13)
++    assert_allclose(model.get_distribution(params, exposure=exposure).mean(), mu)
++
++
+ @pytest.mark.parametrize("cls, kwds, var_func", COUNT_MODEL_CASES)
+ def test_count_model_predict_which_moments(cls, kwds, var_func):

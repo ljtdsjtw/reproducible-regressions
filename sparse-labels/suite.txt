@@ -1,0 +1,52 @@
+SCIPY_ARRAY_API=1   PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+Python 3.13.9, sklearn 1.7.2, scipy 1.16.3, numpy 2.3.5
+test_label.py original
+........................................................sss..sss.sss..ss [ 87%]
+s.sss..sss                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [6] array_api_strict is not installed: not checking array_api input
+SKIPPED [3] cupy is not installed: not checking array_api input
+SKIPPED [6] PyTorch test requires cuda, which is not available
+SKIPPED [3] Skipping MPS device test because PYTORCH_ENABLE_MPS_FALLBACK is not set.
+64 passed, 18 skipped in 0.51s
+
+Python 3.13.9, sklearn 1.7.2, scipy 1.16.3, numpy 2.3.5
+test_label.py fixed
+........................................................sss..sss.sss..ss [ 87%]
+s.sss..sss                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [6] array_api_strict is not installed: not checking array_api input
+SKIPPED [3] cupy is not installed: not checking array_api input
+SKIPPED [6] PyTorch test requires cuda, which is not available
+SKIPPED [3] Skipping MPS device test because PYTORCH_ENABLE_MPS_FALLBACK is not set.
+64 passed, 18 skipped in 0.50s
+
+Python 3.13.9, sklearn 1.10.0, scipy 1.16.3, numpy 2.3.5
+test_label.py original
+..............ssssss....ssssssssssssssssss.............................. [ 32%]
+...........ssssssssssss........ssssssssssssssssssssssssssssssssssss.sss. [ 65%]
+.sssssssss.sss..sssssssss.......sss..sssssssss.sss..sssssssss.sss..sssss [ 98%]
+ssss                                                                     [100%]
+=========================== short test summary info ============================
+SKIPPED [22] array_api_strict is not installed: not checking array_api input
+SKIPPED [11] cupy is not installed: not checking array_api input
+SKIPPED [22] PyTorch test requires cuda, which is not available
+SKIPPED [22] Skipping XPU device test because no XPU device is available
+SKIPPED [11] Skipping MPS device test because PYTORCH_ENABLE_MPS_FALLBACK is not set.
+SKIPPED [44] dpnp is not installed: not checking array_api input
+88 passed, 132 skipped in 0.85s
+
+Python 3.13.9, sklearn 1.10.0, scipy 1.16.3, numpy 2.3.5
+test_label.py fixed
+..............ssssss....ssssssssssssssssss.............................. [ 32%]
+...........ssssssssssss........ssssssssssssssssssssssssssssssssssss.sss. [ 65%]
+.sssssssss.sss..sssssssss.......sss..sssssssss.sss..sssssssss.sss..sssss [ 98%]
+ssss                                                                     [100%]
+=========================== short test summary info ============================
+SKIPPED [22] array_api_strict is not installed: not checking array_api input
+SKIPPED [11] cupy is not installed: not checking array_api input
+SKIPPED [22] PyTorch test requires cuda, which is not available
+SKIPPED [22] Skipping XPU device test because no XPU device is available
+SKIPPED [11] Skipping MPS device test because PYTORCH_ENABLE_MPS_FALLBACK is not set.
+SKIPPED [44] dpnp is not installed: not checking array_api input
+88 passed, 132 skipped in 0.84s

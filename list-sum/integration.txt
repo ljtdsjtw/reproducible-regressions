@@ -1,0 +1,16 @@
+Pinned main fdde316c6cf61c30b4d6bdb69ef089f157e531c9
+macOS arm64, Python 3.14.1, PyArrow 27.0.0, Polars 2.2.0, pytest 9.2.0, Ruff 0.17.8
+Patch SHA256 9a65e3036b3e1b5bcfbbfa311cf5072dcd20e161af2bdc5dab50c20ac206bcca
+
+Tests only, original aggregation
+E   pyarrow.lib.ArrowNotImplementedError: Function 'replace_with_mask' has no kernel matching input types (int64, bool, double)
+E   pyarrow.lib.ArrowNotImplementedError: Function 'replace_with_mask' has no kernel matching input types (int64, bool, uint64)
+2 failed, 2 passed in 5.66s
+
+Patched list suite, PyArrow and eager Polars
+108 passed, 5 skipped, 7 xfailed in 0.36s
+
+Patched expression and series suite, PyArrow
+1534 passed, 109 skipped, 152 xfailed in 6.70s
+
+All checks passed!
